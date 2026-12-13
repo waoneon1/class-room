@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Guru;
 use App\Http\Controllers\Controller;
 use App\Models\Tugas;
 use App\Models\Periode;
+use App\Services\NotifikasiPembelajaranService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -78,6 +79,8 @@ class TugasController extends Controller
 
         $tugas = Tugas::create($data);
         $tugas->kelas()->sync($request->kelas_id);
+
+        app(NotifikasiPembelajaranService::class)->kirimUntukTugas($tugas, $request->kelas_id);
 
         return redirect()->route('guru.tugas.index')->with('success', 'Tugas berhasil ditambahkan.');
     }

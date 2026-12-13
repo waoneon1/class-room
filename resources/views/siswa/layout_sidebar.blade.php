@@ -41,19 +41,23 @@
             </div>
         </div>
 
-        {{-- Right: Profile --}}
-        <div class="flex items-center gap-2 md:gap-3 shrink-0 relative group cursor-pointer border border-primary-light/30 rounded-full pl-1 pr-3 py-1 hover:bg-white/10 transition-colors">
-            <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
-                {{ strtoupper(substr(auth()->user()->nama_lengkap, 0, 1)) }}
-            </div>
-            <span class="text-white text-xs font-medium hidden sm:block">{{ auth()->user()->nama_lengkap }}</span>
+        {{-- Right: Profile & Notifications --}}
+        <div class="flex items-center gap-2 md:gap-3 shrink-0">
+            @include('siswa.partials.notification_bell')
 
-            {{-- Dropdown Logout --}}
-            <div class="absolute right-0 top-full mt-2 w-32 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all border border-gray-100">
-                <form method="POST" action="/logout">
-                    @csrf
-                    <button type="submit" class="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50 rounded-xl font-semibold">Keluar</button>
-                </form>
+            <div class="flex items-center gap-2 md:gap-3 shrink-0 relative group cursor-pointer border border-primary-light/30 rounded-full pl-1 pr-3 py-1 hover:bg-white/10 transition-colors">
+                <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
+                    {{ strtoupper(substr(auth()->user()->nama_lengkap, 0, 1)) }}
+                </div>
+                <span class="text-white text-xs font-medium hidden sm:block">{{ auth()->user()->nama_lengkap }}</span>
+
+                {{-- Dropdown Logout --}}
+                <div class="absolute right-0 top-full mt-2 w-32 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all border border-gray-100">
+                    <form method="POST" action="/logout">
+                        @csrf
+                        <button type="submit" class="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50 rounded-xl font-semibold">Keluar</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -114,6 +118,7 @@
 
         {{-- Main Content --}}
         <main id="mainContent" class="flex-1 ml-0 md:ml-[220px] p-4 md:p-6 transition-all duration-200">
+            @include('siswa.partials.push_banner')
             @if(session('success'))
                 <div class="bg-green-50 border border-green-200 text-green-700 text-sm rounded-xl px-4 py-3 mb-5 flex items-center gap-2">
                     <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -174,5 +179,6 @@
 
     if (window.innerWidth >= 768) applyCollapse();
 </script>
+@include('siswa.partials.notification_scripts')
 </body>
 </html>

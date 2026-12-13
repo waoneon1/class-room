@@ -53,6 +53,9 @@
             {{-- Divider --}}
             <div class="hidden md:block w-px h-8 bg-primary-light/30"></div>
 
+            {{-- Notification Bell --}}
+            @include('siswa.partials.notification_bell')
+
             {{-- Right: Profile & Logout --}}
             <div class="flex items-center shrink-0 border border-primary-light/30 rounded-full pl-1 pr-4 py-1 gap-3 relative group cursor-pointer hover:bg-white/10 transition-colors">
                 <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
@@ -93,6 +96,7 @@
 
     {{-- Main Content --}}
     <main class="flex-1 mt-20 p-4 md:p-8 w-full">
+        @include('siswa.partials.push_banner')
         @if(session('success'))
             <div class="bg-green-50 border border-green-200 text-green-700 text-sm rounded-xl px-4 py-3 mb-5 flex items-center gap-2">
                 <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -129,5 +133,6 @@
         });
     }
 </script>
+@include('siswa.partials.notification_scripts')
 </body>
 </html>
