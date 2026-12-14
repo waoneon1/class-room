@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Guru;
 use App\Http\Controllers\Controller;
 use App\Models\Materi;
 use App\Models\Periode;
+use App\Services\NotifikasiPembelajaranService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -78,6 +79,8 @@ class MateriController extends Controller
 
         $materi = Materi::create($data);
         $materi->kelas()->sync($request->kelas_id);
+
+        app(NotifikasiPembelajaranService::class)->kirimUntukMateri($materi, $request->kelas_id);
 
         return redirect()->route('guru.materi.index')->with('success', 'Materi berhasil ditambahkan.');
     }

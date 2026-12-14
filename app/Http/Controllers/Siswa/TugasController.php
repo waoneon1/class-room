@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Pengumpulan;
 use App\Models\PengumpulanFile;
 use App\Models\Tugas;
+use App\Services\NotifikasiPembelajaranService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -55,6 +56,7 @@ class TugasController extends Controller
         
         $tugas = Tugas::with(['guru', 'mataPelajaran'])->findOrFail($id);
         session(['active_subject_id' => $tugas->mata_pelajaran_id]);
+        app(NotifikasiPembelajaranService::class)->tandaiSudahDibaca($user, 'tugas', $tugas->id);
 
         $pengumpulan = Pengumpulan::where('tugas_id', $id)
             ->where('siswa_id', $user->id)

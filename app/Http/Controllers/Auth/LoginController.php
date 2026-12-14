@@ -50,11 +50,24 @@ class LoginController extends Controller
 
     private function redirectByRole()
     {
-        return match (auth()->user()->role) {
-            'admin' => redirect('/admin/pengguna'),
-            'guru'  => redirect('/guru/dashboard'),
-            'siswa' => redirect('/siswa/dashboard'),
-            default => redirect('/login'),
+        $role = auth()->user()->role;
+
+        $defaultPath = match ($role) {
+            'admin' => '/admin/pengguna',
+            'guru'  => '/guru/dashboard',
+            'siswa' => '/siswa/dashboard',
+            default => '/login',
         };
+
+        $intended = session('url.intended');
+        $intendedPath = $intended ? (parse_url($intended, PHP_URL_PATH) ?: '') : '';
+
+        if ($intendedPath && str_starts_with($intendedPath, "/{$role}/")) {
+            return redirect()->intended($defaultPath);
+        }
+
+        session()->forget('url.intended');
+
+        return redirect($defaultPath);
     }
 }

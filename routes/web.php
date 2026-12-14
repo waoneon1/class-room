@@ -44,4 +44,9 @@ Route::prefix('siswa')->name('siswa.')->middleware(['auth', 'role:siswa'])->grou
     Route::post('tugas/{tugas}/kumpul', [Siswa\TugasController::class, 'kumpul'])->name('tugas.kumpul');
     Route::delete('tugas/{tugas}/batal', [Siswa\TugasController::class, 'batal'])->name('tugas.batal');
     Route::get('nilai', [Siswa\NilaiController::class, 'index'])->name('nilai.index');
+    Route::get('notifikasi', [Siswa\NotifikasiController::class, 'index'])->name('notifikasi.index');
+    Route::get('notifikasi/{id}/baca', [Siswa\NotifikasiController::class, 'baca'])->name('notifikasi.baca');
+    Route::post('notifikasi/baca-semua', [Siswa\NotifikasiController::class, 'bacaSemua'])->name('notifikasi.baca-semua');
+    Route::post('push-subscriptions', [Siswa\PushSubscriptionController::class, 'store'])->name('push-subscriptions.store');
+    Route::delete('push-subscriptions', [Siswa\PushSubscriptionController::class, 'destroy'])->name('push-subscriptions.destroy');
 });

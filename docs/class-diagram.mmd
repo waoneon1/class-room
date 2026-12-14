@@ -1,0 +1,145 @@
+classDiagram
+    direction TB
+
+    class User {
+        +id : bigint PK
+        +nama_lengkap : string
+        +username : string
+        +email : string
+        +password : string
+        +role : enum
+        +tipe_guru : enum
+        +login()
+        +logout()
+    }
+
+    class Periode {
+        +id : bigint PK
+        +nama_periode : string
+        +is_active : boolean
+    }
+
+    class Kelas {
+        +id : bigint PK
+        +nama_kelas : string
+    }
+
+    class MataPelajaran {
+        +id : bigint PK
+        +nama_pelajaran : string
+    }
+
+    class JadwalMengajar {
+        +id : bigint PK
+        +user_id : bigint FK
+        +kelas_id : bigint FK
+        +mata_pelajaran_id : bigint FK
+        +periode_id : bigint FK
+    }
+
+    class Materi {
+        +id : bigint PK
+        +guru_id : bigint FK
+        +mata_pelajaran_id : bigint FK
+        +periode_id : bigint FK
+        +judul : string
+        +deskripsi : text
+        +file_materi : string
+        +uploadMateri()
+        +downloadMateri()
+    }
+
+    class Tugas {
+        +id : bigint PK
+        +guru_id : bigint FK
+        +mata_pelajaran_id : bigint FK
+        +periode_id : bigint FK
+        +judul : string
+        +deskripsi : text
+        +file_tugas : string
+        +deadline : datetime
+        +kelolaTugas()
+    }
+
+    class RubrikPenilaian {
+        +id : bigint PK
+        +tugas_id : bigint FK
+        +nama_kriteria : string
+        +deskripsi : text
+        +bobot : integer
+        +skor_maksimal : integer
+        +urutan : tinyint
+    }
+
+    class Pengumpulan {
+        +id : bigint PK
+        +tugas_id : bigint FK
+        +siswa_id : bigint FK
+        +status : enum
+        +terlambat : boolean
+        +nilai : integer
+        +catatan : text
+        +kumpulTugas()
+        +beriNilai()
+    }
+
+    class DetailNilaiRubrik {
+        +id : bigint PK
+        +pengumpulan_id : bigint FK
+        +rubrik_penilaian_id : bigint FK
+        +skor : integer
+        +catatan : text
+    }
+
+    class PengumpulanFile {
+        +id : bigint PK
+        +pengumpulan_id : bigint FK
+        +file_path : string
+        +urutan : tinyint
+    }
+
+    class Notifikasi {
+        +id : uuid PK
+        +notifiable_id : bigint FK
+        +type : string
+        +data : text
+        +read_at : timestamp
+        +tandaiDibaca()
+    }
+
+    class PushSubscription {
+        +id : bigint PK
+        +subscribable_id : bigint FK
+        +endpoint : string
+        +public_key : string
+        +auth_token : string
+        +simpanLangganan()
+    }
+
+    %% Relasi Master Akademik & Penugasan
+    User "1" --> "0..*" JadwalMengajar : mengampu
+    Kelas "1" --> "0..*" JadwalMengajar
+    MataPelajaran "1" --> "0..*" JadwalMengajar
+    Periode "1" --> "0..*" JadwalMengajar
+    User "*" -- "*" Kelas : rombel / mengajar
+
+    %% Hierarki Pembelajaran & Penilaian
+    MataPelajaran "1" --> "0..*" Materi : induk materi
+    MataPelajaran "1" --> "0..*" Tugas : induk tugas
+    Periode "1" --> "0..*" Materi
+    Periode "1" --> "0..*" Tugas
+    Kelas "*" -- "*" Materi : dibagikan ke
+    Kelas "*" -- "*" Tugas : dibagikan ke
+    User "1" --> "0..*" Materi : guru
+    User "1" --> "0..*" Tugas : guru
+
+    Tugas "1" --> "0..*" RubrikPenilaian : kriteria
+    Tugas "1" --> "0..*" Pengumpulan : dinilai pada
+    User "1" --> "0..*" Pengumpulan : siswa
+    Pengumpulan "1" --> "1..*" PengumpulanFile : lampiran
+    Pengumpulan "1" --> "0..*" DetailNilaiRubrik : rincian
+    RubrikPenilaian "1" --> "0..*" DetailNilaiRubrik : skor aspek
+
+    %% Relasi Notifikasi Siswa
+    User "1" --> "0..*" Notifikasi : menerima
+    User "1" --> "0..*" PushSubscription : perangkat

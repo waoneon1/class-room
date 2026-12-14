@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Siswa;
 
 use App\Http\Controllers\Controller;
 use App\Models\Materi;
+use App\Services\NotifikasiPembelajaranService;
 
 class MateriController extends Controller
 {
@@ -42,6 +43,8 @@ class MateriController extends Controller
     {
         $materi = Materi::with(['guru', 'mataPelajaran'])->findOrFail($id);
         session(['active_subject_id' => $materi->mata_pelajaran_id]);
+        app(NotifikasiPembelajaranService::class)->tandaiSudahDibaca(auth()->user(), 'materi', $materi->id);
+
         return view('siswa.materi.show', compact('materi'));
     }
 }
